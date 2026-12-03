@@ -72,8 +72,9 @@
     "pay.done": "تمّ الدفع التجريبي", "pay.doneNote": "في الموقع الفعلي، يصل إيصال للعميل ويتم إشعار فريق Ace Media فوراً.", "pay.close": "إغلاق",
     "chat.name": "مساعد Ace", "chat.status": "ذكاء اصطناعي مباشر · نسخة تجريبية", "chat.ph": "اكتب رسالتك…",
     "demo.bar": "<b>موقع تجريبي</b> من إعداد Zimono، تصوّر مقترح لـ Ace Media. المحادثة والمكالمة الصوتية بالذكاء الاصطناعي تعملان مباشرةً للتجربة.",
-    "hero.cta3": "تحدّث مع مساعدنا الذكي",
-    "call.title": "مساعد Ace الصوتي", "call.mute": "كتم", "call.end": "إنهاء المكالمة", "call.leadTitle": "تمّ تسجيل الطلب",
+    "hero.cta3": "اتصل بمساعدنا الذكي الآن",
+    "fab.call": "اتصل بنا الآن", "fab.callSub": "مساعد ذكي · يردّ فوراً", "fab.msg": "راسلنا",
+    "call.title": "مساعد Ace الصوتي", "call.mic": "الميكروفون", "call.mute": "كتم", "call.end": "إنهاء المكالمة", "call.leadTitle": "تمّ تسجيل الطلب",
     "call.note": "مكالمة تجريبية بالذكاء الاصطناعي على موقع تجريبي. تحتاج إلى السماح باستخدام الميكروفون."
   };
   const EN = {};
@@ -252,7 +253,7 @@
     [T("Where are you?", "أين أنتم؟"), () => reply("where")],
     [T("Contact details", "معلومات التواصل"), () => reply("contact")],
     [T("Get a quote", "اطلب عرض سعر"), startLead],
-    [T("📞 Talk to us by voice", "📞 تحدّث معنا صوتياً"), () => window.AceVoice?.start()]
+    [T("📞 Call instead", "📞 اتصل بدلاً من ذلك"), () => window.AceVoice?.start()]
   ];
   function resetChat() {
     chatStarted = true; lead = null; body.innerHTML = ""; quick.innerHTML = "";

@@ -7,19 +7,25 @@
 
   const ui = {
     box: $("#callModal"), status: $("#callStatus"), timer: $("#callTimer"), orb: $("#callOrb"),
-    ai: $("#capAi"), me: $("#capMe"), mute: $("#callMute"), end: $("#callEnd"), lead: $("#callLead"), leadBody: $("#callLeadBody")
+    ai: $("#capAi"), meter: $("#micMeter"), me: $("#capMe"), mute: $("#callMute"), end: $("#callEnd"), lead: $("#callLead"), leadBody: $("#callLeadBody")
   };
 
-  let ws, micCtx, micStream, micNode, outCtx, analyser, nextTime = 0, sources = [], muted = false,
+  let ws, ctx, micStream, micNode, analyser, nextTime = 0, sources = [], muted = false,
       t0 = 0, tick, raf, live = false, aiLine = "", meLine = "";
 
   const b64 = buf => { let s = "", b = new Uint8Array(buf); for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s); };
   const unb64 = str => { const bin = atob(str), b = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i); return b.buffer; };
   const setStatus = t => { ui.status.textContent = t; };
 
-  const WORKLET = `class P extends AudioWorkletProcessor{constructor(){super();this.b=new Int16Array(1600);this.i=0}
-    process(inp){const c=inp[0]&&inp[0][0];if(c){for(let k=0;k<c.length;k++){const s=Math.max(-1,Math.min(1,c[k]));this.b[this.i++]=s<0?s*32768:s*32767;
-    if(this.i===this.b.length){this.port.postMessage(this.b.buffer.slice(0));this.i=0}}}return true}}registerProcessor('pcm-capture',P);`;
+  // Captures at the device's own sample rate and downsamples to 16 kHz itself
+  // (asking the browser for a 16 kHz context gives silence on Safari/iOS).
+  const WORKLET = `class P extends AudioWorkletProcessor{constructor(){super();this.r=sampleRate/16000;this.p=0;this.a=0;this.n=0;this.b=new Int16Array(1600);this.i=0;this.l=0}
+    process(inp){const c=inp[0]&&inp[0][0];if(!c)return true;
+    for(let k=0;k<c.length;k++){this.a+=c[k];this.n++;this.p+=1;
+      if(this.p>=this.r){this.p-=this.r;let v=this.a/this.n;this.a=0;this.n=0;v=v>1?1:v<-1?-1:v;const m=v<0?-v:v;this.l=m>this.l?m:this.l*0.999;
+        this.b[this.i++]=v<0?v*32768:v*32767;
+        if(this.i===this.b.length){this.port.postMessage({pcm:this.b.buffer.slice(0),lvl:this.l});this.i=0}}}
+    return true}}registerProcessor('pcm-capture',P);`;
 
   async function start() {
     if (live) return;
@@ -29,21 +35,28 @@
     if (!site.hasKey()) { setStatus(T("Voice AI is not configured on this copy (no API key).", "المساعد الصوتي غير مفعّل في هذه النسخة (لا يوجد مفتاح API).")); return; }
     if (!navigator.mediaDevices?.getUserMedia || !window.AudioWorkletNode) { setStatus(T("This browser doesn't support voice calls. Try Chrome or Safari.", "هذا المتصفح لا يدعم المكالمات الصوتية. جرّب Chrome أو Safari.")); return; }
     live = true;
+    // Create and resume the audio context right inside the tap, before any await,
+    // so browsers treat it as user-started (otherwise it can stay suspended = no mic audio).
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    ctx.resume().catch(() => {});
+    analyser = ctx.createAnalyser(); analyser.fftSize = 256; analyser.connect(ctx.destination);
+    const workletReady = ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([WORKLET], { type: "text/javascript" })));
     setStatus(T("Allow the microphone to start the call…", "اسمح باستخدام الميكروفون لبدء المكالمة…"));
     try {
-      micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } });
+      micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
     } catch {
-      live = false; setStatus(T("Microphone access was blocked. Allow it in your browser settings and try again.", "تمّ رفض الوصول إلى الميكروفون. اسمح به من إعدادات المتصفح ثم حاول مجدداً.")); return;
+      setStatus(T("Microphone access was blocked. Allow it in your browser settings and try again.", "تمّ رفض الوصول إلى الميكروفون. اسمح به من إعدادات المتصفح ثم حاول مجدداً."));
+      return cleanup();
     }
     if (!live) return cleanup();
     setStatus(T("Connecting…", "جارٍ الاتصال…"));
-
-    outCtx = new AudioContext({ sampleRate: 24000 });
-    analyser = outCtx.createAnalyser(); analyser.fftSize = 256; analyser.connect(outCtx.destination);
-    micCtx = new AudioContext({ sampleRate: 16000 });
-    await micCtx.audioWorklet.addModule(URL.createObjectURL(new Blob([WORKLET], { type: "text/javascript" })));
-    micNode = new AudioWorkletNode(micCtx, "pcm-capture");
-    micCtx.createMediaStreamSource(micStream).connect(micNode);
+    await workletReady;
+    if (ctx.state !== "running") await ctx.resume().catch(() => {});
+    micNode = new AudioWorkletNode(ctx, "pcm-capture");
+    const silent = ctx.createGain(); silent.gain.value = 0;
+    ctx.createMediaStreamSource(micStream).connect(micNode);
+    micNode.connect(silent).connect(ctx.destination); // keep the capture node in the render graph
+    console.info("Voice call: audio context", ctx.state, ctx.sampleRate + " Hz");
 
     connect(0);
   }
@@ -92,9 +105,14 @@
       ui.timer.textContent = `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
       if (Date.now() - t0 > MAX_MS) end(T("Demo calls are limited to 8 minutes.", "المكالمات التجريبية محدودة بـ 8 دقائق."));
     }, 500);
+    let sentChunks = 0;
     micNode.port.onmessage = ev => {
+      const lvl = muted ? 0 : Math.min(1, ev.data.lvl * 4);
+      ui.meter.style.setProperty("--mic", lvl.toFixed(3));
+      ui.box.classList.toggle("hearing", lvl > 0.12);
       if (muted || ws?.readyState !== 1) return;
-      ws.send(JSON.stringify({ realtimeInput: { audio: { data: b64(ev.data), mimeType: "audio/pcm;rate=16000" } } }));
+      ws.send(JSON.stringify({ realtimeInput: { audio: { data: b64(ev.data.pcm), mimeType: "audio/pcm;rate=16000" } } }));
+      if (++sentChunks === 30) console.info("Voice call: microphone audio is streaming");
     };
     const ar = S().lang === "ar";
     ws.send(JSON.stringify({ clientContent: { turns: [{ role: "user", parts: [{ text: `(A visitor just started a voice call from the website. Greet them warmly in ${ar ? "Arabic" : "English"} in one short sentence as Ace Media's assistant and ask how you can help.)` }] }], turnComplete: true } }));
@@ -123,9 +141,9 @@
   function play(data) {
     const pcm = new Int16Array(unb64(data)), f = new Float32Array(pcm.length);
     for (let i = 0; i < pcm.length; i++) f[i] = pcm[i] / 32768;
-    const buf = outCtx.createBuffer(1, f.length, 24000); buf.copyToChannel(f, 0);
-    const src = outCtx.createBufferSource(); src.buffer = buf; src.connect(analyser);
-    nextTime = Math.max(nextTime, outCtx.currentTime + 0.03);
+    const buf = ctx.createBuffer(1, f.length, 24000); buf.copyToChannel(f, 0);
+    const src = ctx.createBufferSource(); src.buffer = buf; src.connect(analyser);
+    nextTime = Math.max(nextTime, ctx.currentTime + 0.03);
     src.start(nextTime); nextTime += buf.duration;
     sources.push(src); src.onended = () => { sources = sources.filter(x => x !== src); };
   }
@@ -149,8 +167,9 @@
     ui.box.classList.remove("live", "speaking");
     try { micNode?.port && (micNode.port.onmessage = null); } catch {}
     micStream?.getTracks().forEach(t => t.stop());
-    micCtx?.close().catch(() => {}); outCtx?.close().catch(() => {});
-    micStream = micCtx = micNode = outCtx = analyser = null; sources = []; nextTime = 0;
+    ctx?.close().catch(() => {});
+    ui.meter?.style.setProperty("--mic", 0); ui.box.classList.remove("hearing");
+    micStream = ctx = micNode = analyser = null; sources = []; nextTime = 0;
   }
   function end(msg) {
     const w = ws; ws = null;

@@ -84,7 +84,7 @@ html[dir="rtl"] .call-cta{padding:8px 8px 8px 20px}
 .call-cta:hover{background:rgba(227,38,43,.15);border-color:var(--accent)}
 .call-dot{width:38px;height:38px;border-radius:50%;background:var(--accent);display:grid;place-items:center;position:relative}
 .call-dot::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--accent);animation:ring 2s infinite}
-.call-dot svg{width:18px;fill:#fff}
+.call-dot svg{width:18px;fill:#fff;animation:wiggle 2.6s ease-in-out infinite}
 
 /* SECTIONS */
 .section{padding:clamp(80px,12vw,140px) 0}
@@ -224,12 +224,23 @@ html[dir="rtl"] .form input[dir="ltr"]{text-align:right}
 .center .btn{margin-top:20px}
 
 /* CHAT */
-.chat-fab{position:fixed;bottom:22px;inset-inline-end:22px;z-index:100;width:62px;height:62px;border-radius:50%;background:var(--accent);display:grid;place-items:center;box-shadow:0 12px 34px -8px rgba(227,38,43,.9);transition:transform .25s}
-.chat-fab:hover{transform:scale(1.07)}
-.chat-fab svg{width:26px;fill:#fff}
-.chat-fab::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--accent);animation:ring 2.4s infinite}
+.fabs{position:fixed;bottom:22px;inset-inline-end:22px;z-index:100;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.fab-call{display:flex;align-items:center;gap:12px;padding:8px 22px 8px 8px;border-radius:999px;background:linear-gradient(135deg,#ff3b3f,var(--accent) 55%,#b3161b);color:#fff;box-shadow:0 14px 40px -10px rgba(227,38,43,.95);transition:transform .25s;text-align:start}
+html[dir="rtl"] .fab-call{padding:8px 8px 8px 22px}
+.fab-call:hover{transform:translateY(-3px) scale(1.02)}
+.fab-ring{width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;position:relative;flex:none}
+.fab-ring svg{width:24px;fill:var(--accent);animation:wiggle 2.6s ease-in-out infinite}
+.fab-ring::before,.fab-ring::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #fff;animation:ring 2s infinite}
+.fab-ring::after{animation-delay:1s}
+@keyframes wiggle{0%,60%,100%{transform:rotate(0)}65%,75%,85%{transform:rotate(-14deg)}70%,80%,90%{transform:rotate(14deg)}}
+.fab-txt{display:grid;line-height:1.25}
+.fab-txt b{font-size:1.02rem}
+.fab-txt small{font-size:.74rem;opacity:.85}
+.fab-msg{display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:rgba(22,22,29,.92);border:1px solid var(--line);color:var(--text);font-size:.88rem;font-weight:600;backdrop-filter:blur(8px);transition:border-color .2s}
+.fab-msg:hover{border-color:var(--accent)}
+.fab-msg svg{width:18px;fill:currentColor}
 @keyframes ring{to{transform:scale(1.5);opacity:0}}
-.chat{position:fixed;bottom:96px;inset-inline-end:22px;z-index:110;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100svh - 120px));background:var(--bg2);border:1px solid var(--line);border-radius:22px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px -20px rgba(0,0,0,.8);animation:pop .25s ease}
+.chat{position:fixed;bottom:150px;inset-inline-end:22px;z-index:110;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100svh - 120px));background:var(--bg2);border:1px solid var(--line);border-radius:22px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px -20px rgba(0,0,0,.8);animation:pop .25s ease}
 .chat[hidden]{display:none}
 .chat-head{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line);position:relative}
 .chat-head div{display:grid;line-height:1.3}
@@ -248,7 +259,7 @@ html[dir="rtl"] .form input[dir="ltr"]{text-align:right}
 .chat-input input:focus{outline:none;border-color:var(--accent)}
 .chat-input button{width:46px;height:46px;border-radius:50%;background:var(--accent);display:grid;place-items:center;flex:none}
 .chat-input svg{width:20px;fill:#fff}
-html[dir="rtl"] .chat-input svg,html[dir="rtl"] .chat-fab svg{transform:scaleX(-1)}
+html[dir="rtl"] .chat-input svg,html[dir="rtl"] .fab-msg svg{transform:scaleX(-1)}
 
 .chat-call{margin-inline-start:auto;margin-inline-end:40px;width:36px;height:36px;border-radius:50%;background:rgba(227,38,43,.15);border:1px solid rgba(227,38,43,.4);display:grid;place-items:center;transition:background .2s}
 .chat-call:hover{background:var(--accent)}
@@ -266,6 +277,12 @@ html[dir="rtl"] .chat-input svg,html[dir="rtl"] .chat-fab svg{transform:scaleX(-
 @keyframes breathe{50%{transform:scale(1.06)}}
 .call-status{font-weight:700;font-size:1.05rem;min-height:1.5em}
 .call-timer{color:var(--muted);font-variant-numeric:tabular-nums}
+.mic-meter{--mic:0;display:flex;align-items:center;gap:4px;height:26px;margin-top:6px;color:var(--muted);font-size:.78rem}
+.mic-meter i{width:5px;border-radius:3px;background:#4ade80;height:calc(5px + 18px * var(--mic));opacity:calc(.35 + var(--mic));transition:height .08s linear}
+.mic-meter i:nth-child(2),.mic-meter i:nth-child(4){height:calc(5px + 12px * var(--mic))}
+.mic-meter i:nth-child(1),.mic-meter i:nth-child(5){height:calc(5px + 7px * var(--mic))}
+.mic-meter span{margin-inline-start:8px}
+.call.hearing .orb{box-shadow:0 0 40px rgba(74,222,128,.5),0 0 0 6px rgba(74,222,128,.25)}
 .cap{min-height:1.5em;max-width:100%;font-size:.98rem}
 .cap-ai{color:var(--text);margin-top:10px}
 .cap-me{color:var(--muted);font-style:italic;font-size:.9rem}
@@ -308,6 +325,13 @@ html[dir="rtl"] .chat-input svg,html[dir="rtl"] .chat-fab svg{transform:scaleX(-
   .hero{padding-top:170px}
   .logo-ph{width:150px;height:72px}
   .chat{bottom:0;inset-inline-end:0;width:100%;height:85svh;border-radius:22px 22px 0 0}
+  body{padding-bottom:84px}
+  .fabs{inset:auto 0 0 0;flex-direction:row-reverse;align-items:stretch;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(10,10,12,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+  html[dir="rtl"] .fabs{flex-direction:row-reverse}
+  .fab-call{flex:1;padding:6px 14px 6px 6px}
+  html[dir="rtl"] .fab-call{padding:6px 6px 6px 14px}
+  .fab-ring{width:46px;height:46px}
+  .fab-msg{flex-direction:column;gap:2px;padding:6px 16px;font-size:.75rem;border-radius:16px;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
