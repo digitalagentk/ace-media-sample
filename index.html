@@ -11,10 +11,12 @@
   <meta property="og:title" content="Ace Media | Your Vision, Our Mission">
   <meta property="og:description" content="Full-service media agency in Lebanon and Iraq.">
   <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238b5cff'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='900' font-size='34' text-anchor='middle' fill='white'%3EA%3C/text%3E%3C/svg%3E">
+  <meta property="og:image" content="assets/ace-logo.png">
+  <link rel="icon" type="image/png" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/ace-mark.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -23,8 +25,7 @@
   <header class="nav" id="top">
     <div class="wrap nav-inner">
       <a href="#hero" class="logo" aria-label="Ace Media home">
-        <span class="logo-mark" aria-hidden="true">A</span>
-        <span class="logo-text">ACE<span>MEDIA</span></span>
+        <img class="logo-img" src="assets/ace-logo-sm.png" alt="Ace Media logo" width="240" height="260">
       </a>
       <nav class="nav-links" id="navLinks" aria-label="Main">
         <a href="#work" data-i18n="nav.work">Work</a>
@@ -198,7 +199,7 @@
 
   <footer class="footer">
     <div class="wrap foot">
-      <a href="#hero" class="logo" aria-label="Ace Media, back to top"><span class="logo-mark" aria-hidden="true">A</span><span class="logo-text">ACE<span>MEDIA</span></span></a>
+      <a href="#hero" class="logo" aria-label="Ace Media, back to top"><img class="logo-img" src="assets/ace-logo-sm.png" alt="Ace Media logo" width="240" height="260" loading="lazy"></a>
       <p data-i18n="ft.copy">© 2026 Ace Media. Lebanon · Iraq</p>
       <p class="zimono" data-i18n="ft.sample">Sample by Zimono · Concept design, not the official website</p>
     </div>
@@ -239,7 +240,7 @@
   </button>
   <section class="chat" id="chat" hidden aria-label="Ace Media assistant">
     <header class="chat-head">
-      <span class="logo-mark sm" aria-hidden="true">A</span>
+      <img class="chat-avatar" src="assets/ace-mark.png" alt="" width="34" height="34">
       <div><b data-i18n="chat.name">Ace Assistant</b><small data-i18n="chat.status">AI demo · replies instantly</small></div>
       <button class="x" type="button" id="chatClose" aria-label="Close chat">×</button>
     </header>

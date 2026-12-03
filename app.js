@@ -30,10 +30,10 @@
   const CATS = { video: ["Video", "فيديو"], design: ["Design", "تصميم"], social: ["Social", "سوشيال ميديا"] };
   const WORK = ["video", "design", "social", "social", "video", "design", "design", "social", "video"];
   const GRADS = [
-    "linear-gradient(135deg,#2a1563,#8b5cff)", "linear-gradient(160deg,#1f1f2e,#4c1d95 70%,#d946ef)",
-    "linear-gradient(200deg,#0f172a,#312e81)", "linear-gradient(135deg,#3b0764,#a21caf)",
-    "linear-gradient(45deg,#111827,#6d28d9)", "linear-gradient(170deg,#1e1b4b,#7c3aed 60%,#f0abfc)",
-    "linear-gradient(120deg,#18181b,#581c87)", "linear-gradient(220deg,#4c1d95,#0a0a0c)", "linear-gradient(135deg,#312e81,#c026d3)"
+    "linear-gradient(135deg,#3a0507,#e3262b)", "linear-gradient(160deg,#1a1a1a,#7a0d10 70%,#ea4723)",
+    "linear-gradient(200deg,#111,#4a0a0c)", "linear-gradient(135deg,#5c0a0d,#ea4723)",
+    "linear-gradient(45deg,#141414,#b3161b)", "linear-gradient(170deg,#2a0a0b,#e3262b 60%,#ff8a3d)",
+    "linear-gradient(120deg,#161616,#6b0f12)", "linear-gradient(220deg,#8a1215,#0a0a0c)", "linear-gradient(135deg,#4a0a0c,#ff6b57)"
   ];
   const PACKAGES = [
     { id: "starter", en: "Starter", ar: "الأساسية", f: [["Social media management", "إدارة وسائل التواصل"], ["Monthly content calendar", "خطة محتوى شهرية"], ["Monthly performance report", "تقرير أداء شهري"]] },
