@@ -70,7 +70,11 @@
     "pay.confirm": "تأكيد الدفع التجريبي",
     "pay.note": "وضع تجريبي: لا يتم جمع أي بيانات بطاقة ولا يُقتطع أي مبلغ. يُربط مزوّد دفع حقيقي بعد الموافقة.",
     "pay.done": "تمّ الدفع التجريبي", "pay.doneNote": "في الموقع الفعلي، يصل إيصال للعميل ويتم إشعار فريق Ace Media فوراً.", "pay.close": "إغلاق",
-    "chat.name": "مساعد Ace", "chat.status": "مساعد ذكي تجريبي · يردّ فوراً", "chat.ph": "اكتب رسالتك…"
+    "chat.name": "مساعد Ace", "chat.status": "ذكاء اصطناعي مباشر · نسخة تجريبية", "chat.ph": "اكتب رسالتك…",
+    "demo.bar": "<b>موقع تجريبي</b> من إعداد Zimono، تصوّر مقترح لـ Ace Media. المحادثة والمكالمة الصوتية بالذكاء الاصطناعي تعملان مباشرةً للتجربة.",
+    "hero.cta3": "تحدّث مع مساعدنا الذكي",
+    "call.title": "مساعد Ace الصوتي", "call.mute": "كتم", "call.end": "إنهاء المكالمة", "call.leadTitle": "تمّ تسجيل الطلب",
+    "call.note": "مكالمة تجريبية بالذكاء الاصطناعي على موقع تجريبي. تحتاج إلى السماح باستخدام الميكروفون."
   };
   const EN = {};
   $$("[data-i18n]").forEach(el => { EN[el.dataset.i18n] ??= el.innerHTML; });
@@ -242,17 +246,18 @@
     const t = add("…", "bot typing");
     setTimeout(() => { t.classList.remove("typing"); t.textContent = text; setChips(chips); body.scrollTop = body.scrollHeight; }, 550);
   }
-  function setChips(list) { quick.innerHTML = ""; list.forEach(([label, fn]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = label; b.onclick = () => { add(label, "me"); fn(); }; quick.appendChild(b); }); }
+  function setChips(list) { quick.innerHTML = ""; list.forEach(([label, fn]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = label; b.onclick = () => { if (!label.startsWith("📞")) add(label, "me"); fn(); }; quick.appendChild(b); }); }
   const mainChips = () => [
     [T("Our services", "خدماتكم"), () => reply("services")],
     [T("Where are you?", "أين أنتم؟"), () => reply("where")],
     [T("Contact details", "معلومات التواصل"), () => reply("contact")],
-    [T("Get a quote", "اطلب عرض سعر"), startLead]
+    [T("Get a quote", "اطلب عرض سعر"), startLead],
+    [T("📞 Talk to us by voice", "📞 تحدّث معنا صوتياً"), () => window.AceVoice?.start()]
   ];
   function resetChat() {
     chatStarted = true; lead = null; body.innerHTML = ""; quick.innerHTML = "";
-    bot(T("Hi! I'm the Ace Media assistant. Ask me about our services, locations or contact details, or leave your details and our team will call you back.",
-          "أهلاً بك! أنا مساعد Ace Media. اسألني عن خدماتنا أو مكاتبنا أو طرق التواصل، أو اترك بياناتك وسيتصل بك فريقنا."));
+    bot(T("Hi! I'm the Ace Media assistant. Ask me about our services, locations or contact details, or leave your details and our team will call you back. You can also talk to me by voice.",
+          "أهلاً بك! أنا مساعد Ace Media. اسألني عن خدماتنا أو مكاتبنا أو طرق التواصل، أو اترك بياناتك وسيتصل بك فريقنا. ويمكنك أيضاً التحدث معي صوتياً."));
   }
   const ANSWERS = {
     services: () => T(`We offer ${SERVICES.length} services:\n• ` + SERVICES.map(s => s[1]).join("\n• "), `نقدّم ${SERVICES.length} خدمات:\n• ` + SERVICES.map(s => s[2]).join("\n• ")),
@@ -303,15 +308,64 @@
     bot(T(`Thanks, ${name}! Here's what I've noted:\nName: ${name}\nPhone: ${phone}\nService: ${service}\n\nDemo: in the live version this goes straight to the Ace Media team (email, WhatsApp or CRM), and they'll call you back.`,
           `شكراً يا ${name}! هذه البيانات التي سجّلتها:\nالاسم: ${name}\nالهاتف: ${ltr(phone)}\nالخدمة: ${service}\n\nنسخة تجريبية: في الموقع الفعلي تصل هذه البيانات مباشرة إلى فريق Ace Media (بريد إلكتروني أو واتساب أو نظام CRM) ليتواصلوا معك.`));
   }
-  $("#chatForm").addEventListener("submit", e => {
+  /* ---------- Real AI replies (Gemini) with the scripted rules as fallback ---------- */
+  const CFG = window.ACE_CONFIG || {};
+  const hasKey = () => CFG.geminiKey && !CFG.geminiKey.startsWith("__");
+  const history = [];
+  function aiPrompt(mode) {
+    return `You are the ${mode === "voice" ? "voice receptionist on a live phone-style call" : "website chat assistant"} for Ace Media, a full-service media agency working in Lebanon and Iraq.
+Known facts (use ONLY these, never invent anything else):
+- Services: ${SERVICES.map(x => x[1]).join(", ")}.
+- Markets: Lebanon and Iraq.
+- Email: info@ace-connect.com. Lebanon phone: +961 81 987 761. Iraq phone: +964 7777477730.
+- Clients can pay a project deposit online from the Packages section of the website.
+Rules:
+- Never invent prices, client names, results, numbers, addresses or opening hours. If asked, say the team will confirm and offer a callback.
+- Your main goal is to help and to collect a lead: the visitor's name, phone number and the service they need.${mode === "voice" ? " When you have all three, read them back to confirm, then call the save_lead tool, then thank them and say the team will call them back." : ""}
+- Reply in the visitor's language. For Arabic, use clear, friendly Levantine or Iraqi-friendly Arabic. The site's current language is ${lang === "ar" ? "Arabic" : "English"}.
+- Keep answers short: ${mode === "voice" ? "one or two spoken sentences, natural and warm" : "at most 3 short sentences, plain text, no markdown"}.
+- If asked, you may say this is a demo assistant on a sample website.${mode === "chat" ? "\n- If the visitor wants a quote, a callback or to leave their details, first write your complete reply with normal punctuation, then add the token [LEAD] on a new line." : ""}`;
+  }
+  async function askAI(text) {
+    history.push({ role: "user", parts: [{ text }] });
+    let d, lastErr;
+    for (const model of CFG.textModels || []) {
+      try {
+        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+          method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": CFG.geminiKey },
+          body: JSON.stringify({ systemInstruction: { parts: [{ text: aiPrompt("chat") }] }, contents: history.slice(-12), generationConfig: { maxOutputTokens: 500 } })
+        });
+        if (r.ok) { d = await r.json(); break; }
+        lastErr = new Error(`${model} ${r.status}`);
+      } catch (err) { lastErr = err; }
+    }
+    if (!d) { history.pop(); throw lastErr || new Error("no model"); }
+    const out = (d.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || "").join("").trim();
+    if (!out) { history.pop(); throw new Error("empty"); }
+    history.push({ role: "model", parts: [{ text: out }] });
+    return out;
+  }
+  $("#chatForm").addEventListener("submit", async e => {
     e.preventDefault();
     const inp = $("#chatText"), text = inp.value.trim(); if (!text) return;
     inp.value = ""; add(text, "me"); quick.innerHTML = "";
     if (lead) return leadStep(text);
-    const hit = RULES.find(([re]) => re.test(text));
     if (/call me|callback|اتصلوا|اتصل بي/i.test(text)) return startLead();
+    if (hasKey()) {
+      const t = add("…", "bot typing");
+      try {
+        let out = await askAI(text);
+        const wantsLead = out.includes("[LEAD]");
+        out = out.replace(/\s*\[LEAD\]\s*/g, " ").replace(/[*#_`]/g, "").trim();
+        t.classList.remove("typing"); t.textContent = out; body.scrollTop = body.scrollHeight;
+        setChips(wantsLead ? [[T("Leave my details", "أترك بياناتي"), startLead], ...mainChips().slice(0, 3)] : mainChips());
+        return;
+      } catch (err) { console.warn("AI chat fell back to scripted replies:", err.message); t.remove(); }
+    }
+    const hit = RULES.find(([re]) => re.test(text));
     reply(hit ? hit[1] : "fallback");
   });
+  window.AceSite = { get lang() { return lang; }, T, SERVICES, LEADS_KEY, aiPrompt, hasKey, CFG };
 
   /* ---------- Init ---------- */
   setLang(lang);
