@@ -46,9 +46,9 @@
     skip: "انتقل إلى المحتوى",
     "nav.work": "أعمالنا", "nav.services": "خدماتنا", "nav.results": "النتائج", "nav.packages": "الباقات", "nav.contact": "تواصل معنا",
     "hero.ph": "مكان مخصص لفيديو الخلفية",
-    "hero.eyebrow": "وكالة إعلامية · لبنان والعراق",
+    "hero.eyebrow": "وكالة تسويق وإعلان · لبنان والعراق",
     "hero.title": "رؤيتك،<br><em>مهمتنا</em>",
-    "hero.sub": "وكالة إعلامية متكاملة في لبنان والعراق: الاستراتيجية والمحتوى والإنتاج والنمو تحت سقف واحد.",
+    "hero.sub": "وكالة تسويق وإعلان متكاملة في لبنان والعراق: الاستراتيجية والمحتوى والإنتاج والنمو تحت سقف واحد.",
     "hero.cta1": "شاهد أعمالنا", "hero.cta2": "تواصل معنا",
     "reel.eyebrow": "عرض الأعمال", "reel.title": "أعمالنا بالصوت والصورة", "reel.ph": "مكان مخصص لفيديو عرض الأعمال. أضف الفيديو النهائي هنا.",
     "svc.eyebrow": "الخدمات", "svc.title": "ماذا نقدّم", "svc.sub": "تسع خدمات، فريق واحد، وهدف واحد: نتائج ملموسة.",
@@ -61,7 +61,7 @@
     "pk.eyebrow": "ابدأ مشروعك", "pk.title": "اختر باقتك وادفع عبر الإنترنت",
     "pk.sub": "باقات توضيحية لعرض طريقة دفع العربون عبر الموقع. المحتوى والأسعار تحدّدها Ace Media.",
     "ct.eyebrow": "تواصل معنا", "ct.title": "لنتحدّث", "ct.sub": "أخبرنا عن مشروعك وسنعود إليك قريباً.",
-    "ct.lb": "لبنان", "ct.iq": "العراق", "ct.follow": "تابعونا",
+    "ct.lb": "لبنان", "ct.iq": "العراق", "ct.lbAddr": "بيروت، طريق المطار", "ct.iqAddr": "النجف الأشرف، جامعة الوفاء", "ct.follow": "تابعونا",
     "fm.name": "الاسم الكامل", "fm.email": "البريد الإلكتروني", "fm.phone": "رقم الهاتف", "fm.country": "البلد", "fm.other": "بلد آخر",
     "fm.service": "الخدمة المطلوبة", "fm.msg": "رسالتك", "fm.send": "إرسال الرسالة",
     "ft.copy": "© 2026 Ace Media. لبنان · العراق", "ft.sample": "نموذج من إعداد Zimono · تصميم تجريبي وليس الموقع الرسمي",
@@ -136,7 +136,7 @@
     $$("[data-i18n-ph]").forEach(el => { const k = el.dataset.i18nPh; el.placeholder = l === "ar" ? AR[k] : EN[k]; });
     $("#langBtn").textContent = l === "ar" ? "English" : "العربية";
     $("#langBtn").setAttribute("aria-label", l === "ar" ? "Switch to English" : "التبديل إلى العربية");
-    document.title = T("Ace Media | Media Agency in Lebanon & Iraq", "Ace Media | وكالة إعلامية في لبنان والعراق");
+    document.title = T("Ace Media | Marketing & Advertising Agency in Lebanon & Iraq", "Ace Media | وكالة تسويق وإعلان في لبنان والعراق");
     renderServices(); renderWork(); renderLogos(); renderPackages();
     observeReveals();
     if (chatStarted) resetChat();
@@ -261,7 +261,7 @@
   }
   const ANSWERS = {
     services: () => T(`We offer ${SERVICES.length} services:\n• ` + SERVICES.map(s => s[1]).join("\n• "), `نقدّم ${SERVICES.length} خدمات:\n• ` + SERVICES.map(s => s[2]).join("\n• ")),
-    where: () => T("We work across Lebanon and Iraq, with teams serving clients in both markets.", "نعمل في لبنان والعراق، مع فرق تخدم العملاء في السوقين."),
+    where: () => T("We have offices in Lebanon (Beirut, Airport Road) and Iraq (Al Najaf Al Ashraf, Al Wafaa University).", "لدينا مكتبان: في لبنان (بيروت، طريق المطار) وفي العراق (النجف الأشرف، جامعة الوفاء)."),
     contact: () => T("Email: info@ace-connect.com\nLebanon: +961 81 987 761\nIraq: +964 7777477730", `البريد الإلكتروني: ${ltr("info@ace-connect.com")}\nلبنان: ${ltr("+961 81 987 761")}\nالعراق: ${ltr("+964 7777477730")}`),
     price: () => T("Every project is priced to its scope. Leave your details and the team will send a tailored quote.", "يُسعَّر كل مشروع حسب نطاقه. اترك بياناتك وسيرسل لك الفريق عرض سعر مناسباً."),
     hi: () => T("Hello! How can I help you today?", "أهلاً وسهلاً! كيف يمكنني مساعدتك اليوم؟"),
@@ -313,10 +313,10 @@
   const hasKey = () => CFG.geminiKey && !CFG.geminiKey.startsWith("__");
   const history = [];
   function aiPrompt(mode) {
-    return `You are the ${mode === "voice" ? "voice receptionist on a live phone-style call" : "website chat assistant"} for Ace Media, a full-service media agency working in Lebanon and Iraq.
+    return `You are the ${mode === "voice" ? "voice receptionist on a live phone-style call" : "website chat assistant"} for Ace Media, a full-service marketing and advertising agency working in Lebanon and Iraq. In Arabic, describe Ace Media as «وكالة تسويق وإعلان», never as «وكالة إعلامية».
 Known facts (use ONLY these, never invent anything else):
 - Services: ${SERVICES.map(x => x[1]).join(", ")}.
-- Markets: Lebanon and Iraq.
+- Markets: Lebanon and Iraq. Offices: Beirut, Airport Road (Lebanon) and Al Najaf Al Ashraf, Al Wafaa University (Iraq).
 - Email: info@ace-connect.com. Lebanon phone: +961 81 987 761. Iraq phone: +964 7777477730.
 - Clients can pay a project deposit online from the Packages section of the website.
 Rules:
