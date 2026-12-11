@@ -6,6 +6,5 @@ compatibility_date = "2026-11-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "ace-media"
-# Replace with the id printed by: npx wrangler d1 create ace-media
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "76defa4e-eac5-4745-bd74-846e53e27f72"
 migrations_dir = "migrations"
