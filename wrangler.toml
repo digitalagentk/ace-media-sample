@@ -1,7 +1,14 @@
-# Cloudflare Pages project for the Ace Media website. See README.md, "Setting up Cloudflare".
+# Cloudflare Worker for the Ace Media website: the site (public/, bundled at build time) and its API (functions/).
 name = "ace-media"
-pages_build_output_dir = "public"
+main = "src/worker.js"
 compatibility_date = "2026-11-01"
+workers_dev = true
+
+[build]
+command = "node scripts/build-static.mjs"
+
+[observability]
+enabled = true
 
 [[d1_databases]]
 binding = "DB"

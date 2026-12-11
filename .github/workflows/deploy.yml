@@ -25,6 +25,6 @@ jobs:
         run: npx wrangler d1 migrations apply ace-media --remote
       - name: Store the Gemini key as a Cloudflare secret
         if: env.GEMINI_API_KEY != ''
-        run: printf '%s' "$GEMINI_API_KEY" | npx wrangler pages secret put GEMINI_API_KEY --project-name ace-media
+        run: printf '%s' "$GEMINI_API_KEY" | npx wrangler secret put GEMINI_API_KEY
       - name: Deploy site and API
-        run: npx wrangler pages deploy --branch main --commit-dirty=true
+        run: npx wrangler deploy

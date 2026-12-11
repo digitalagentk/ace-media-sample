@@ -4,3 +4,4 @@ proposal/
 node_modules/
 .wrangler/
 .dev.vars
+src/static.generated.js
