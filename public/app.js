@@ -2,7 +2,7 @@
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  let lang = localStorage.getItem("ace-lang") || "en";
+  let lang = localStorage.getItem("ace-lang") || "ar";
 
   /* ---------- Data ---------- */
   const ICONS = {
