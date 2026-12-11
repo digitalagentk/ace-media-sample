@@ -1,4 +1,4 @@
-/* Ace Media sample site — Sample by Zimono */
+/* Ace Media website */
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -35,6 +35,7 @@
     "linear-gradient(45deg,#141414,#b3161b)", "linear-gradient(170deg,#2a0a0b,#e3262b 60%,#ff8a3d)",
     "linear-gradient(120deg,#161616,#6b0f12)", "linear-gradient(220deg,#8a1215,#0a0a0c)", "linear-gradient(135deg,#4a0a0c,#ff6b57)"
   ];
+  // Set price (e.g. "$500") on a package to show it; leave it empty to show "Price on request".
   const PACKAGES = [
     { id: "starter", en: "Starter", ar: "الأساسية", f: [["Social media management", "إدارة وسائل التواصل"], ["Monthly content calendar", "خطة محتوى شهرية"], ["Monthly performance report", "تقرير أداء شهري"]] },
     { id: "growth", en: "Growth", ar: "النمو", featured: true, f: [["Everything in Starter", "كل ما في الباقة الأساسية"], ["Media buying management", "إدارة الإعلانات المدفوعة"], ["Short-form video content", "محتوى فيديو قصير"], ["Graphic design support", "دعم في التصميم الجرافيكي"]] },
@@ -58,24 +59,21 @@
     "res.eyebrow": "النتائج", "res.title": "أرقام تتحدث عنّا", "res.badge": "رقم توضيحي",
     "res.projects": "مشروع منجز", "res.clients": "عميل", "res.videos": "فيديو منتج",
     "res.note": "أرقام توضيحية لغرض التصميم فقط، وستُستبدل بأرقام Ace Media الفعلية.",
-    "pk.eyebrow": "ابدأ مشروعك", "pk.title": "اختر باقتك وادفع عبر الإنترنت",
-    "pk.sub": "باقات توضيحية لعرض طريقة دفع العربون عبر الموقع. المحتوى والأسعار تحدّدها Ace Media.",
+    "pk.eyebrow": "ابدأ مشروعك", "pk.title": "اختر باقتك وابدأ معنا",
+    "pk.sub": "أرسل طلبك وسيؤكد فريقنا معك تفاصيل الباقة والسعر وطريقة الدفع.",
     "ct.eyebrow": "تواصل معنا", "ct.title": "لنتحدّث", "ct.sub": "أخبرنا عن مشروعك وسنعود إليك قريباً.",
     "ct.lb": "لبنان", "ct.iq": "العراق", "ct.lbAddr": "بيروت، طريق المطار", "ct.iqAddr": "النجف الأشرف، جامعة الوفاء", "ct.follow": "تابعونا",
     "fm.name": "الاسم الكامل", "fm.email": "البريد الإلكتروني", "fm.phone": "رقم الهاتف", "fm.country": "البلد", "fm.other": "بلد آخر",
     "fm.service": "الخدمة المطلوبة", "fm.msg": "رسالتك", "fm.send": "إرسال الرسالة",
-    "ft.copy": "© 2026 Ace Media. لبنان · العراق", "ft.sample": "نموذج من إعداد Zimono · تصميم تجريبي وليس الموقع الرسمي",
-    "pay.eyebrow": "دفع آمن · نسخة تجريبية", "pay.title": "ادفع عربون مشروعك", "pay.pkg": "الباقة", "pay.amount": "العربون",
-    "pay.method": "طريقة الدفع", "pay.card": "بطاقة (Visa / Mastercard)", "pay.whish": "Whish Money (لبنان)", "pay.zain": "زين كاش (العراق)",
-    "pay.confirm": "تأكيد الدفع التجريبي",
-    "pay.note": "وضع تجريبي: لا يتم جمع أي بيانات بطاقة ولا يُقتطع أي مبلغ. يُربط مزوّد دفع حقيقي بعد الموافقة.",
-    "pay.done": "تمّ الدفع التجريبي", "pay.doneNote": "في الموقع الفعلي، يصل إيصال للعميل ويتم إشعار فريق Ace Media فوراً.", "pay.close": "إغلاق",
-    "chat.name": "مساعد Ace", "chat.status": "ذكاء اصطناعي مباشر · نسخة تجريبية", "chat.ph": "اكتب رسالتك…",
-    "demo.bar": "<b>موقع تجريبي</b> من إعداد Zimono، تصوّر مقترح لـ Ace Media. المحادثة والمكالمة الصوتية بالذكاء الاصطناعي تعملان مباشرةً للتجربة.",
+    "ft.copy": "© 2026 Ace Media. لبنان · العراق",
+    "rq.eyebrow": "طلب باقة", "rq.title": "اطلب هذه الباقة", "rq.pkg": "الباقة", "rq.notes": "هل من تفاصيل تودّ إخبارنا بها؟ (اختياري)",
+    "rq.send": "إرسال الطلب", "rq.note": "لا يتم أي دفع الآن. سيتواصل معك فريقنا لتأكيد التفاصيل والسعر وطريقة الدفع.",
+    "rq.done": "تمّ استلام طلبك", "rq.doneNote": "شكراً لك! سيتواصل معك فريق Ace Media قريباً.", "pay.close": "إغلاق",
+    "chat.name": "مساعد Ace", "chat.status": "مساعد ذكي · متصل", "chat.ph": "اكتب رسالتك…",
     "hero.cta3": "اتصل بمساعدنا الذكي الآن",
     "fab.call": "اتصل بنا الآن", "fab.callSub": "مساعد ذكي · يردّ فوراً", "fab.msg": "راسلنا",
     "call.title": "مساعد Ace الصوتي", "call.mic": "الميكروفون", "call.mute": "كتم", "call.end": "إنهاء المكالمة", "call.leadTitle": "تمّ تسجيل الطلب",
-    "call.note": "مكالمة تجريبية بالذكاء الاصطناعي على موقع تجريبي. تحتاج إلى السماح باستخدام الميكروفون."
+    "call.note": "أنت تتحدث مع مساعد ذكي. تحتاج إلى السماح باستخدام الميكروفون."
   };
   const EN = {};
   $$("[data-i18n]").forEach(el => { EN[el.dataset.i18n] ??= el.innerHTML; });
@@ -121,9 +119,9 @@
       <article class="card pkg reveal ${p.featured ? "featured" : ""}">
         ${p.featured ? `<span class="tag">${T("Most popular", "الأكثر طلباً")}</span>` : ""}
         <h3>${T(p.en, p.ar)}</h3>
-        <div class="price">$ —<small> ${T("/ month · price to be confirmed", "/ شهرياً · السعر يُحدَّد لاحقاً")}</small></div>
+        <div class="price">${p.price ? esc(p.price) : T("Price on request", "السعر عند الطلب")}<small>${p.price ? T(" / month", " / شهرياً") : ""}</small></div>
         <ul>${p.f.map(f => `<li>${T(...f)}</li>`).join("")}</ul>
-        <button class="btn ${p.featured ? "btn-primary" : "btn-ghost"}" data-pay="${p.id}">${T("Pay deposit", "ادفع العربون")}</button>
+        <button class="btn ${p.featured ? "btn-primary" : "btn-ghost"}" data-pkg="${p.id}">${T("Request this package", "اطلب هذه الباقة")}</button>
       </article>`).join("");
   }
 
@@ -188,49 +186,73 @@
     $$(".item:not(.hide)").forEach(it => it.classList.add("in"));
   });
 
-  /* ---------- Contact form (demo) ---------- */
-  $("#contactForm").addEventListener("submit", e => {
-    e.preventDefault();
-    const f = e.target, st = $("#formStatus");
+  /* ---------- Sending leads to the server ---------- */
+  async function sendLead(data) {
+    const r = await fetch("/api/leads", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...data, lang }) });
+    if (r.status === 429) throw new Error("busy");
+    if (!r.ok) throw new Error("failed");
+  }
+  const sendError = err => err.message === "busy"
+    ? T("Too many messages were sent from your connection. Please try again later or call us.", "تمّ إرسال عدد كبير من الرسائل من اتصالك. يرجى المحاولة لاحقاً أو الاتصال بنا.")
+    : T("Sorry, your message could not be sent. Please try again, or email info@ace-connect.com.", `عذراً، تعذّر إرسال رسالتك. يرجى المحاولة مجدداً أو مراسلتنا على ${ltr("info@ace-connect.com")}.`);
+  const validEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  const validPhone = v => { const d = v.replace(/\D/g, ""); return d.length >= 7 && d.length <= 15; };
+  function mark(f, checks) {
     let ok = true;
-    ["name", "email", "message"].forEach(n => {
-      const el = f.elements[n], bad = !el.value.trim() || (n === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value));
-      el.classList.toggle("invalid", bad); if (bad) ok = false;
-    });
+    Object.entries(checks).forEach(([n, good]) => { f.elements[n].classList.toggle("invalid", !good); if (!good) ok = false; });
+    return ok;
+  }
+
+  /* ---------- Contact form ---------- */
+  $("#contactForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const f = e.target, st = $("#formStatus"), v = n => f.elements[n].value.trim();
+    const ok = mark(f, { name: v("name").length >= 2, email: validEmail(v("email")), phone: !v("phone") || validPhone(v("phone")), message: !!v("message") });
     if (!ok) { st.className = "form-status err"; st.textContent = T("Please fill in your name, a valid email and a message.", "يرجى إدخال الاسم وبريد إلكتروني صحيح والرسالة."); return; }
-    st.className = "form-status ok";
-    st.textContent = T(`Thank you, ${f.elements.name.value.trim()}! (Demo: this form is not connected yet, so nothing was sent.)`, `شكراً لك يا ${f.elements.name.value.trim()}! (نسخة تجريبية: النموذج غير مربوط بعد، لذلك لم يُرسل شيء.)`);
-    f.reset();
+    const btn = f.querySelector("[type=submit]"); btn.disabled = true;
+    st.className = "form-status"; st.textContent = T("Sending…", "جارٍ الإرسال…");
+    try {
+      await sendLead({ source: "contact", name: v("name"), email: v("email"), phone: v("phone"), country: v("country"), service: v("service"), message: v("message"), website: v("website") });
+      st.className = "form-status ok";
+      st.textContent = T(`Thank you, ${v("name")}! We received your message and will get back to you soon.`, `شكراً لك يا ${v("name")}! وصلتنا رسالتك وسنعود إليك قريباً.`);
+      f.reset();
+    } catch (err) { st.className = "form-status err"; st.textContent = sendError(err); }
+    btn.disabled = false;
   });
 
-  /* ---------- Payment demo ---------- */
-  const modal = $("#payModal");
-  let lastFocus;
+  /* ---------- Package request ---------- */
+  const modal = $("#pkgModal"), pkgForm = $("#pkgForm");
+  let lastFocus, pkgId;
   document.addEventListener("click", e => {
-    const b = e.target.closest("[data-pay]");
+    const b = e.target.closest("[data-pkg]");
     if (b) {
-      const p = PACKAGES.find(x => x.id === b.dataset.pay);
-      $("#payPkg").textContent = T(p.en, p.ar);
-      $("#payAmount").textContent = T("To be confirmed", "يُحدَّد لاحقاً");
-      $("#payStep1").hidden = false; $("#payStep2").hidden = true;
-      lastFocus = b; modal.hidden = false; $("#payConfirm").focus();
+      pkgId = b.dataset.pkg;
+      const p = PACKAGES.find(x => x.id === pkgId);
+      $("#pkgName").textContent = T(p.en, p.ar);
+      pkgForm.hidden = false; $("#pkgDone").hidden = true; $("#pkgStatus").textContent = "";
+      lastFocus = b; modal.hidden = false; pkgForm.elements.name.focus();
     }
     if (e.target.closest("[data-close]") || e.target === modal) closeModal();
   });
   function closeModal() { modal.hidden = true; lastFocus?.focus(); }
-  $("#payConfirm").onclick = () => {
-    const btn = $("#payConfirm"); btn.disabled = true; btn.textContent = T("Processing…", "جارٍ المعالجة…");
-    setTimeout(() => {
-      btn.disabled = false; btn.innerHTML = lang === "ar" ? AR["pay.confirm"] : EN["pay.confirm"];
-      $("#payStep1").hidden = true; $("#payStep2").hidden = false;
-    }, 1200);
-  };
+  pkgForm.addEventListener("submit", async e => {
+    e.preventDefault();
+    const f = pkgForm, st = $("#pkgStatus"), v = n => f.elements[n].value.trim();
+    const ok = mark(f, { name: v("name").length >= 2, phone: validPhone(v("phone")), email: !v("email") || validEmail(v("email")) });
+    if (!ok) { st.className = "form-status err"; st.textContent = T("Please enter your name and a valid phone number.", "يرجى إدخال الاسم ورقم هاتف صحيح."); return; }
+    const btn = f.querySelector("[type=submit]"); btn.disabled = true;
+    st.className = "form-status"; st.textContent = T("Sending…", "جارٍ الإرسال…");
+    try {
+      await sendLead({ source: "package", package: pkgId, name: v("name"), phone: v("phone"), email: v("email"), message: v("message"), website: v("website") });
+      f.reset(); f.hidden = true; $("#pkgDone").hidden = false; modal.querySelector("#pkgDone [data-close]").focus();
+    } catch (err) { st.className = "form-status err"; st.textContent = sendError(err); }
+    btn.disabled = false;
+  });
   addEventListener("keydown", e => { if (e.key === "Escape") { if (!modal.hidden) closeModal(); else if (!chat.hidden) toggleChat(false); } });
 
-  /* ---------- AI assistant (mock, rule-based) ---------- */
+  /* ---------- AI assistant (scripted answers + AI replies from /api/chat) ---------- */
   const chat = $("#chat"), body = $("#chatBody"), quick = $("#chatQuick"), fab = $("#chatFab");
   let chatStarted = false, lead = null;
-  const LEADS_KEY = "ace-demo-leads";
 
   function toggleChat(open = chat.hidden) {
     chat.hidden = !open; fab.setAttribute("aria-expanded", open);
@@ -267,8 +289,8 @@
     price: () => T("Every project is priced to its scope. Leave your details and the team will send a tailored quote.", "يُسعَّر كل مشروع حسب نطاقه. اترك بياناتك وسيرسل لك الفريق عرض سعر مناسباً."),
     hi: () => T("Hello! How can I help you today?", "أهلاً وسهلاً! كيف يمكنني مساعدتك اليوم؟"),
     thanks: () => T("You're welcome! Anything else I can help with?", "على الرحب والسعة! هل من شيء آخر أستطيع مساعدتك به؟"),
-    pay: () => T("You can pay a project deposit online from the Packages section. (Payments are in demo mode on this sample.)", "يمكنك دفع عربون المشروع من قسم الباقات. (الدفع في وضع تجريبي في هذا النموذج.)"),
-    fallback: () => T("I'm a demo assistant, so I only know the basics. Would you like a team member to call you back?", "أنا مساعد تجريبي وأعرف الأساسيات فقط. هل تريد أن يتصل بك أحد أعضاء الفريق؟")
+    pay: () => T("You can request a package from the Packages section. Our team then confirms the price and sends you the payment details.", "يمكنك طلب باقة من قسم الباقات، ثم يؤكد فريقنا السعر ويرسل لك تفاصيل الدفع."),
+    fallback: () => T("I'm not sure about that one. Would you like a team member to call you back?", "لست متأكداً من ذلك. هل تريد أن يتصل بك أحد أعضاء الفريق؟")
   };
   function reply(k) { bot(ANSWERS[k](), k === "fallback" || k === "price" ? [[T("Yes, call me back", "نعم، اتصلوا بي"), startLead], ...mainChips().slice(0, 3)] : mainChips()); }
 
@@ -300,51 +322,28 @@
     }
     if (lead.step === "service") return finishLead(text);
   }
-  function finishLead(service) {
+  async function finishLead(service) {
     lead.service = service;
-    const saved = JSON.parse(localStorage.getItem(LEADS_KEY) || "[]");
-    saved.push({ name: lead.name, phone: lead.phone, service, lang, at: new Date().toISOString() });
-    localStorage.setItem(LEADS_KEY, JSON.stringify(saved));
     const { name, phone } = lead; lead = null;
-    bot(T(`Thanks, ${name}! Here's what I've noted:\nName: ${name}\nPhone: ${phone}\nService: ${service}\n\nDemo: in the live version this goes straight to the Ace Media team (email, WhatsApp or CRM), and they'll call you back.`,
-          `شكراً يا ${name}! هذه البيانات التي سجّلتها:\nالاسم: ${name}\nالهاتف: ${ltr(phone)}\nالخدمة: ${service}\n\nنسخة تجريبية: في الموقع الفعلي تصل هذه البيانات مباشرة إلى فريق Ace Media (بريد إلكتروني أو واتساب أو نظام CRM) ليتواصلوا معك.`));
+    try {
+      await sendLead({ source: "chat", name, phone, service, message: chatTranscript() });
+      bot(T(`Thanks, ${name}! Here's what I've noted:\nName: ${name}\nPhone: ${phone}\nService: ${service}\n\nThe Ace Media team will call you back soon.`,
+            `شكراً يا ${name}! هذه البيانات التي سجّلتها:\nالاسم: ${name}\nالهاتف: ${ltr(phone)}\nالخدمة: ${service}\n\nسيتصل بك فريق Ace Media قريباً.`));
+    } catch (err) { bot(sendError(err)); }
   }
-  /* ---------- Real AI replies (Gemini) with the scripted rules as fallback ---------- */
-  const CFG = window.ACE_CONFIG || {};
-  const hasKey = () => CFG.geminiKey && !CFG.geminiKey.startsWith("__");
+  const chatTranscript = () => "Chat transcript:\n" + [...body.querySelectorAll(".msg:not(.typing)")]
+    .map(m => `${m.classList.contains("me") ? "Visitor" : "Assistant"}: ${m.textContent}`).join("\n").slice(-3500);
+  /* ---------- AI replies (the server holds the API key and the assistant's instructions) ---------- */
   const history = [];
-  function aiPrompt(mode) {
-    return `You are the ${mode === "voice" ? "voice receptionist on a live phone-style call" : "website chat assistant"} for Ace Media, a full-service marketing and advertising agency working in Lebanon and Iraq. In Arabic, describe Ace Media as «وكالة تسويق وإعلان», never as «وكالة إعلامية».
-Known facts (use ONLY these, never invent anything else):
-- Services: ${SERVICES.map(x => x[1]).join(", ")}.
-- Markets: Lebanon and Iraq. Offices: Beirut, Airport Road (Lebanon) and Al Najaf Al Ashraf, Al Wafaa University (Iraq).
-- Email: info@ace-connect.com. Lebanon phone: +961 81 987 761. Iraq phone: +964 7777477730.
-- Clients can pay a project deposit online from the Packages section of the website.
-Rules:
-- Never invent prices, client names, results, numbers, addresses or opening hours. If asked, say the team will confirm and offer a callback.
-- Your main goal is to help and to collect a lead: the visitor's name, phone number and the service they need.${mode === "voice" ? " When you have all three, read them back to confirm, then call the save_lead tool, then thank them and say the team will call them back." : ""}
-- Reply in the visitor's language. For Arabic, use clear, friendly Levantine or Iraqi-friendly Arabic. The site's current language is ${lang === "ar" ? "Arabic" : "English"}.
-- Keep answers short: ${mode === "voice" ? "one or two spoken sentences, natural and warm" : "at most 3 short sentences, plain text, no markdown"}.
-- If asked, you may say this is a demo assistant on a sample website.${mode === "chat" ? "\n- If the visitor wants a quote, a callback or to leave their details, first write your complete reply with normal punctuation, then add the token [LEAD] on a new line." : ""}`;
-  }
   async function askAI(text) {
-    history.push({ role: "user", parts: [{ text }] });
-    let d, lastErr;
-    for (const model of CFG.textModels || []) {
-      try {
-        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-          method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": CFG.geminiKey },
-          body: JSON.stringify({ systemInstruction: { parts: [{ text: aiPrompt("chat") }] }, contents: history.slice(-12), generationConfig: { maxOutputTokens: 500 } })
-        });
-        if (r.ok) { d = await r.json(); break; }
-        lastErr = new Error(`${model} ${r.status}`);
-      } catch (err) { lastErr = err; }
-    }
-    if (!d) { history.pop(); throw lastErr || new Error("no model"); }
-    const out = (d.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || "").join("").trim();
-    if (!out) { history.pop(); throw new Error("empty"); }
-    history.push({ role: "model", parts: [{ text: out }] });
-    return out;
+    history.push({ role: "user", text });
+    try {
+      const r = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lang, history: history.slice(-12) }) });
+      const d = r.ok ? await r.json() : null;
+      if (!d?.text) throw new Error(`chat ${r.status}`);
+      history.push({ role: "model", text: d.text });
+      return d.text;
+    } catch (err) { history.pop(); throw err; }
   }
   $("#chatForm").addEventListener("submit", async e => {
     e.preventDefault();
@@ -352,7 +351,7 @@ Rules:
     inp.value = ""; add(text, "me"); quick.innerHTML = "";
     if (lead) return leadStep(text);
     if (/call me|callback|اتصلوا|اتصل بي/i.test(text)) return startLead();
-    if (hasKey()) {
+    {
       const t = add("…", "bot typing");
       try {
         let out = await askAI(text);
@@ -366,7 +365,7 @@ Rules:
     const hit = RULES.find(([re]) => re.test(text));
     reply(hit ? hit[1] : "fallback");
   });
-  window.AceSite = { get lang() { return lang; }, T, SERVICES, LEADS_KEY, aiPrompt, hasKey, CFG };
+  window.AceSite = { get lang() { return lang; }, T, sendLead };
 
   /* ---------- Init ---------- */
   setLang(lang);

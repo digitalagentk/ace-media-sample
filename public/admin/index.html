@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Ace Media · Leads dashboard</title>
+  <link rel="icon" type="image/png" href="/assets/favicon-32.png">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <!-- Login -->
+  <main class="login" id="loginView" hidden>
+    <form class="login-box" id="loginForm">
+      <img src="/assets/ace-mark.png" alt="" width="56" height="56">
+      <h1>Ace Media dashboard</h1>
+      <label>Team password<input type="password" name="password" autocomplete="current-password" required autofocus></label>
+      <button class="btn primary" type="submit">Log in</button>
+      <p class="err" id="loginErr" role="alert"></p>
+    </form>
+  </main>
+
+  <!-- Leads inbox -->
+  <div id="appView" hidden>
+    <header class="top">
+      <div class="brand"><img src="/assets/ace-mark.png" alt="" width="32" height="32"><b>Leads</b></div>
+      <div class="top-actions">
+        <a class="btn" href="/api/admin/export" download>Export CSV</a>
+        <a class="btn" href="/" target="_blank" rel="noopener">View website</a>
+        <button class="btn" type="button" id="logout">Log out</button>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <nav class="tabs" id="tabs" aria-label="Filter by status">
+        <button type="button" data-status="" class="on">All <span></span></button>
+        <button type="button" data-status="new">New <span></span></button>
+        <button type="button" data-status="contacted">Contacted <span></span></button>
+        <button type="button" data-status="won">Won <span></span></button>
+        <button type="button" data-status="lost">Lost <span></span></button>
+      </nav>
+
+      <div class="filters">
+        <input type="search" id="q" placeholder="Search name, email, phone, message or notes" aria-label="Search leads">
+        <select id="source" aria-label="Filter by source">
+          <option value="">All sources</option>
+          <option value="contact">Contact form</option>
+          <option value="package">Package request</option>
+          <option value="chat">AI chat</option>
+          <option value="voice">AI voice call</option>
+        </select>
+        <button class="btn" type="button" id="refresh">Refresh</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Received</th><th>Name</th><th>Contact</th><th>Source</th><th>Interest</th><th>Status</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p class="empty" id="empty" hidden>No leads here yet.</p>
+      </div>
+      <div class="pager"><button class="btn" type="button" id="prev">Previous</button><span id="pageInfo"></span><button class="btn" type="button" id="next">Next</button></div>
+    </main>
+
+    <!-- Lead details -->
+    <aside class="drawer" id="drawer" hidden aria-labelledby="dName">
+      <div class="drawer-box">
+        <button class="x" type="button" id="dClose" aria-label="Close">×</button>
+        <p class="muted" id="dMeta"></p>
+        <h2 id="dName"></h2>
+        <dl class="facts" id="dFacts"></dl>
+        <h3>Message</h3>
+        <pre class="msg" id="dMsg"></pre>
+        <label>Status
+          <select id="dStatus"><option value="new">New</option><option value="contacted">Contacted</option><option value="won">Won</option><option value="lost">Lost</option></select>
+        </label>
+        <label>Internal notes<textarea id="dNotes" rows="5" placeholder="Visible only to the team"></textarea></label>
+        <div class="drawer-actions">
+          <button class="btn primary" type="button" id="dSave">Save</button>
+          <button class="btn danger" type="button" id="dDelete">Delete lead</button>
+          <span class="saved" id="dSaved" role="status"></span>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="/admin/admin.js"></script>
+</body>
+</html>

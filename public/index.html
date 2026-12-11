@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ace Media | Marketing &amp; Advertising Agency in Lebanon &amp; Iraq</title>
   <meta name="description" content="Ace Media is a full-service marketing and advertising agency in Lebanon and Iraq: social media management, content creation, media buying, video production, web development, branding and public relations.">
-  <!-- Concept sample: keep out of search engines until the client approves it -->
-  <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#0a0a0c">
   <meta property="og:title" content="Ace Media | Your Vision, Our Mission">
   <meta property="og:description" content="Full-service marketing and advertising agency in Lebanon and Iraq.">
@@ -23,7 +21,6 @@
   <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
   <header class="nav" id="top">
-    <div class="demo-bar" data-i18n="demo.bar"><b>Sample website</b> by Zimono, a concept for Ace Media. The AI chat and voice call are live demos.</div>
     <div class="wrap nav-inner">
       <a href="#hero" class="logo" aria-label="Ace Media home">
         <img class="logo-img" src="assets/ace-logo-sm.png" alt="Ace Media logo" width="240" height="260">
@@ -142,13 +139,13 @@
       </div>
     </section>
 
-    <!-- PACKAGES + PAYMENT DEMO -->
+    <!-- PACKAGES -->
     <section class="section" id="packages">
       <div class="wrap">
         <div class="head reveal">
           <p class="eyebrow" data-i18n="pk.eyebrow">Start a project</p>
-          <h2 data-i18n="pk.title">Pick a package, pay online</h2>
-          <p class="sub" data-i18n="pk.sub">Example packages to show the online deposit flow. Contents and prices to be confirmed by Ace Media.</p>
+          <h2 data-i18n="pk.title">Pick a package to get started</h2>
+          <p class="sub" data-i18n="pk.sub">Send a request and our team will confirm the scope, the price and the payment details with you.</p>
         </div>
         <div class="grid packages" id="packagesGrid"></div>
       </div>
@@ -192,7 +189,8 @@
             </label>
             <label><span data-i18n="fm.service">Service needed</span><select name="service" class="svc-select"></select></label>
           </div>
-          <label><span data-i18n="fm.msg">Message</span><textarea name="message" rows="4" required></textarea></label>
+          <label><span data-i18n="fm.msg">Message</span><textarea name="message" rows="4" required maxlength="4000"></textarea></label>
+          <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
           <button class="btn btn-primary" type="submit" data-i18n="fm.send">Send message</button>
           <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
         </form>
@@ -204,40 +202,36 @@
     <div class="wrap foot">
       <a href="#hero" class="logo" aria-label="Ace Media, back to top"><img class="logo-img" src="assets/ace-logo-sm.png" alt="Ace Media logo" width="240" height="260" loading="lazy"></a>
       <p data-i18n="ft.copy">© 2026 Ace Media. Lebanon · Iraq</p>
-      <p class="zimono" data-i18n="ft.sample">Sample by Zimono · Concept design, not the official website</p>
     </div>
   </footer>
 
-  <!-- PAYMENT DEMO MODAL -->
-  <div class="modal" id="payModal" hidden>
-    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="payTitle">
+  <!-- PACKAGE REQUEST MODAL -->
+  <div class="modal" id="pkgModal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="pkgTitle">
       <button class="x" type="button" data-close aria-label="Close">×</button>
-      <div id="payStep1">
-        <p class="eyebrow" data-i18n="pay.eyebrow">Secure checkout · demo</p>
-        <h3 id="payTitle" data-i18n="pay.title">Pay your project deposit</h3>
-        <dl class="summary">
-          <div><dt data-i18n="pay.pkg">Package</dt><dd id="payPkg">—</dd></div>
-          <div><dt data-i18n="pay.amount">Deposit</dt><dd id="payAmount">—</dd></div>
-        </dl>
-        <p class="label" data-i18n="pay.method">Payment method</p>
-        <div class="methods">
-          <label class="method"><input type="radio" name="pm" value="card" checked><span data-i18n="pay.card">Card (Visa / Mastercard)</span></label>
-          <label class="method"><input type="radio" name="pm" value="whish"><span data-i18n="pay.whish">Whish Money (Lebanon)</span></label>
-          <label class="method"><input type="radio" name="pm" value="zain"><span data-i18n="pay.zain">ZainCash (Iraq)</span></label>
-        </div>
-        <button class="btn btn-primary full" type="button" id="payConfirm" data-i18n="pay.confirm">Confirm demo payment</button>
-        <p class="small" data-i18n="pay.note">Demo mode: no card details are collected and no money is charged. A live payment provider is connected after approval.</p>
-      </div>
-      <div id="payStep2" hidden class="center">
+      <form class="form" id="pkgForm" novalidate>
+        <p class="eyebrow" data-i18n="rq.eyebrow">Package request</p>
+        <h3 id="pkgTitle" data-i18n="rq.title">Request this package</h3>
+        <dl class="summary"><div><dt data-i18n="rq.pkg">Package</dt><dd id="pkgName">—</dd></div></dl>
+        <label><span data-i18n="fm.name">Full name</span><input name="name" required autocomplete="name" maxlength="120"></label>
+        <label><span data-i18n="fm.phone">Phone</span><input name="phone" type="tel" required autocomplete="tel" dir="ltr" maxlength="40"></label>
+        <label><span data-i18n="fm.email">Email</span><input name="email" type="email" autocomplete="email" dir="ltr" maxlength="200"></label>
+        <label><span data-i18n="rq.notes">Anything we should know? (optional)</span><textarea name="message" rows="3" maxlength="4000"></textarea></label>
+        <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+        <button class="btn btn-primary full" type="submit" data-i18n="rq.send">Send request</button>
+        <p class="form-status" id="pkgStatus" role="status" aria-live="polite"></p>
+        <p class="small" data-i18n="rq.note">No payment is taken now. Our team will contact you to confirm the scope, price and how to pay.</p>
+      </form>
+      <div id="pkgDone" hidden class="center">
         <div class="tick" aria-hidden="true">✓</div>
-        <h3 data-i18n="pay.done">Demo payment complete</h3>
-        <p class="small" data-i18n="pay.doneNote">In the live site, the client receives a receipt and the Ace Media team is notified instantly.</p>
+        <h3 data-i18n="rq.done">Request received</h3>
+        <p class="small" data-i18n="rq.doneNote">Thank you! The Ace Media team will contact you shortly.</p>
         <button class="btn btn-ghost" type="button" data-close data-i18n="pay.close">Close</button>
       </div>
     </div>
   </div>
 
-  <!-- 7. AI ASSISTANT (mock) -->
+  <!-- AI ASSISTANT -->
   <div class="fabs">
     <button class="fab-msg" id="chatFab" type="button" aria-label="Message the AI assistant" aria-expanded="false" aria-controls="chat">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2z"/></svg><span data-i18n="fab.msg">Message</span>
@@ -250,7 +244,7 @@
   <section class="chat" id="chat" hidden aria-label="Ace Media assistant">
     <header class="chat-head">
       <img class="chat-avatar" src="assets/ace-mark.png" alt="" width="34" height="34">
-      <div><b data-i18n="chat.name">Ace Assistant</b><small data-i18n="chat.status">Live AI · demo</small></div>
+      <div><b data-i18n="chat.name">Ace Assistant</b><small data-i18n="chat.status">AI assistant · online</small></div>
       <button class="chat-call" type="button" data-call aria-label="Start a voice call with the AI assistant" title="Voice call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V22h2v-3.1a7 7 0 0 0 6-6.9z"/></svg></button>
       <button class="x" type="button" id="chatClose" aria-label="Close chat">×</button>
     </header>
@@ -281,11 +275,10 @@
         <button class="cbtn" type="button" id="callMute" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V22h2v-3.1a7 7 0 0 0 6-6.9z"/></svg><span data-i18n="call.mute">Mute</span></button>
         <button class="cbtn end" type="button" id="callEnd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9c-1.6 0-3.1.3-4.6.7v3.1c0 .4-.2.7-.6.9-1 .5-1.8 1.1-2.6 1.8-.2.2-.4.3-.7.3s-.5-.1-.7-.3L.3 13c-.2-.2-.3-.4-.3-.7s.1-.5.3-.7C3.3 8.8 7.4 7 12 7s8.7 1.8 11.7 4.6c.2.2.3.4.3.7s-.1.5-.3.7l-2.5 2.5c-.2.2-.4.3-.7.3s-.5-.1-.7-.3c-.8-.7-1.6-1.3-2.6-1.8-.4-.2-.6-.5-.6-.9V9.7C15.1 9.3 13.6 9 12 9z"/></svg><span data-i18n="call.end">End call</span></button>
       </div>
-      <p class="small" data-i18n="call.note">Demo AI call on a sample website. Your microphone is needed.</p>
+      <p class="small" data-i18n="call.note">You are talking to an AI assistant. Your microphone is needed.</p>
     </div>
   </div>
 
-  <script src="config.js"></script>
   <script src="app.js" defer></script>
   <script src="voice.js" defer></script>
 </body>
